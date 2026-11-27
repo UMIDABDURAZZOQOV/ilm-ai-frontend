@@ -1,14 +1,17 @@
 export const metadata = {
   title: "Maxfiylik siyosati — Ilm AI",
-  description: "Ilm AI qanday ma'lumot yig'adi, ishlatadi va himoya qiladi.",
+  description: "Ilm AI qanday ma'lumot yig'adi, ishlatadi, kimga yuboradi va qanday o'chiriladi.",
 };
 
-// Public privacy policy for Google Play + the app. Written to honestly reflect
-// what the app does: Google sign-in, name+age, uploaded study materials, voice/
-// photo sent to AI, and — stated plainly — that AI processing goes through OpenAI
-// under its data-sharing program, so content may help improve their models.
+// Public privacy policy for Google Play (com.ilmai.app 1.0.3) and the website.
+// Written to match what actually ships: Google sign-in, age and grade, learning
+// records, the textbook AI tutor (Google Gemini), push reminders and in-app /
+// web account deletion. Website-only AI features still use OpenAI and keep
+// that disclosure.
+const DELETION_URL = "https://ilm-ai-backend-256x.onrender.com/account-deletion";
+
 export default function PrivacyPage() {
-  const updated = "2026-08-06";
+  const updated = "2026-11-27";
   return (
     <main style={{ maxWidth: 760, margin: "0 auto", padding: "48px 22px 96px", lineHeight: 1.7 }}>
       <a href="/" style={{ opacity: 0.7, textDecoration: "none", fontWeight: 600 }}>‹ Ilm AI</a>
@@ -16,81 +19,132 @@ export default function PrivacyPage() {
       <p style={{ opacity: 0.6, marginTop: 0 }}>Oxirgi yangilanish: {updated}</p>
 
       <p>
-        Ilm AI (&quot;biz&quot;, &quot;ilova&quot;) — sun&apos;iy intellektga asoslangan ta&apos;lim
-        yordamchisi. Ushbu siyosat qanday ma&apos;lumot yig&apos;ishimiz, uni nima uchun ishlatishimiz
-        va sizning huquqlaringizni tushuntiradi. Ilovadan foydalanish orqali siz ushbu shartlarga
-        rozilik bildirasiz.
+        Ilm AI (&quot;biz&quot;, &quot;ilova&quot;) — maktab darsliklari asosidagi ta&apos;lim
+        ilovasi: Biologiya, Fizika, Kimyo, O&apos;zbekiston tarixi va Jahon tarixi bo&apos;yicha
+        darslar, mashqlar va darslikka tayangan AI yordamchi (Ilmo). Ushbu siyosat Android
+        ilovasi (<b>com.ilmai.app</b>) va ilm-ai-edu.vercel.app veb-sayti uchun amal qiladi.
+        Unda qanday ma&apos;lumot yig&apos;ishimiz, nima uchun ishlatishimiz, kimga yuborishimiz
+        va qanday o&apos;chirishingiz mumkinligi tushuntiriladi.
       </p>
 
       <Section title="1. Biz yig'adigan ma'lumotlar">
         <ul>
-          <li><b>Hisob ma&apos;lumotlari:</b> Google orqali kirganingizda — ismingiz, elektron pochtangiz va profil rasmingiz.</li>
-          <li><b>Profil:</b> siz tanlagan ism va yoshingiz.</li>
-          <li><b>Siz yuklagan kontent:</b> o&apos;quv hujjatlari, rasmlar, ovozli xabarlar, chat matnlari va test javoblari.</li>
-          <li><b>Foydalanish ma&apos;lumotlari:</b> darsdagi taraqqiyot, ball, streak, qurilma va bildirishnoma tokeni.</li>
+          <li>
+            <b>Hisob ma&apos;lumotlari:</b> Google orqali kirganingizda — ismingiz, elektron
+            pochtangiz va Google hisob identifikatoringiz. Ismni Sozlamalarda o&apos;zgartirishingiz
+            mumkin.
+          </li>
+          <li>
+            <b>Profil:</b> yoshingiz, sinfingiz va tanlagan fanlaringiz, kunlik maqsadingiz.
+          </li>
+          <li>
+            <b>Ixtiyoriy so&apos;rovnoma:</b> ilova haqida qayerdan bilganingiz, darajangiz va
+            o&apos;qish sababingiz (bu savollarni o&apos;tkazib yuborish mumkin).
+          </li>
+          <li>
+            <b>O&apos;quv ma&apos;lumotlari:</b> darslardagi javoblaringiz (yozma javoblar ham),
+            taraqqiyot, XP, yulduzlar va seriya (streak).
+          </li>
+          <li>
+            <b>AI yordamchiga yozilgan savollar</b> va siz yuborgan &quot;AI javobidan shikoyat&quot;
+            xabarlari (shikoyat qilingan AI javobi matni saqlanadi).
+          </li>
+          <li>
+            <b>Bildirishnoma tokeni:</b> eslatmalar yuborish uchun qurilmangizning push tokeni
+            (faqat bildirishnomalarga ruxsat bersangiz).
+          </li>
         </ul>
+        <p>
+          Mobil ilova joylashuv, kontaktlar, rasm, ovoz yoki fayllaringizga kirmaydi va reklama
+          ko&apos;rsatmaydi.
+        </p>
       </Section>
 
       <Section title="2. Ma'lumotlardan qanday foydalanamiz">
         <ul>
-          <li>Ta&apos;lim xizmatini ko&apos;rsatish: tushuntirish, baholash, test va kontent yaratish.</li>
-          <li>Sizga moslashtirish: zaif joylaringiz, maqsad va darajangizga qarab yordam berish.</li>
-          <li>Bildirishnoma va eslatmalar yuborish (agar yoqilgan bo&apos;lsa).</li>
-          <li>Ilovani yaxshilash va xavfsizligini ta&apos;minlash.</li>
+          <li>Hisobingizni yaratish va unga kirishni ta&apos;minlash.</li>
+          <li>Darslarni ko&apos;rsatish, javoblarni tekshirish va taraqqiyotingizni saqlash.</li>
+          <li>Sinfingiz va maqsadingizga mos dars yo&apos;lini taklif qilish.</li>
+          <li>AI yordamchi orqali darslik asosida tushuntirish berish.</li>
+          <li>AI javoblariga kelgan shikoyatlarni ko&apos;rib chiqish va sifatni yaxshilash.</li>
+          <li>Eslatma bildirishnomalarini yuborish (agar yoqilgan bo&apos;lsa).</li>
         </ul>
+        <p>Biz sizning shaxsiy ma&apos;lumotlaringizni <b>sotmaymiz</b> va reklama uchun ishlatmaymiz.</p>
       </Section>
 
       <Section title="3. Sun'iy intellekt (AI) va uchinchi tomonlar">
         <p>
-          AI imkoniyatlarini (chat, ovozli yordamchi, esse/nutq baholash, kontent yaratish) ishlatishda
-          siz yuborgan kontent — matn, rasm yoki ovoz — qayta ishlash uchun <b>OpenAI</b> xizmatiga
-          yuboriladi.
+          <b>Mobil ilovadagi AI yordamchi (Ilmo):</b> siz yozgan savol va tegishli darslik
+          parchalari javob tayyorlash uchun <b>Google Gemini API</b>ga yuboriladi. Ismingiz,
+          yoshingiz, elektron pochtangiz va hisob identifikatoringiz yuborilmaydi. Yordamchi
+          suhbatlari bizning bazamizda saqlanmaydi; ular serverda vaqtincha, suhbat davomida
+          turadi.
         </p>
         <p style={{ background: "rgba(240,180,60,.12)", border: "1px solid rgba(240,180,60,.35)", borderRadius: 12, padding: "12px 14px" }}>
-          <b>Muhim:</b> Biz OpenAI&apos;ning <b>ma&apos;lumot ulashish (data-sharing)</b> dasturidan
-          foydalanamiz. Bu shuni anglatadiki, siz yuborgan kontent OpenAI tomonidan o&apos;z sun&apos;iy
-          intellekt modellarini yaxshilash uchun ham ishlatilishi mumkin. Shaxsiy yoki maxfiy
-          ma&apos;lumotni ilovaga yuborishdan oldin buni hisobga oling.
+          <b>Muhim:</b> Google Gemini API shartlariga ko&apos;ra, yuborilgan matnlar Google
+          tomonidan o&apos;z xizmatlarini yaxshilash uchun ishlatilishi mumkin. Shu sababli AI
+          yordamchiga shaxsiy yoki maxfiy ma&apos;lumot yozmang.
         </p>
-        <p>Boshqa xizmatlar:</p>
+        <p>
+          <b>Veb-saytdagi AI funksiyalari</b> (chat, ovozli yordamchi, esse yoki nutqni baholash,
+          hujjat yuklash) siz yuborgan matn, rasm yoki ovozni qayta ishlash uchun <b>OpenAI</b>
+          xizmatiga yuboradi. Biz OpenAI&apos;ning ma&apos;lumot ulashish (data-sharing)
+          dasturidan foydalanamiz, ya&apos;ni bu kontent OpenAI modellarini yaxshilash uchun ham
+          ishlatilishi mumkin. Bu funksiyalar mobil ilovada yo&apos;q.
+        </p>
+        <p>Boshqa xizmatlar (faqat bizning nomimizdan ishlaydi):</p>
         <ul>
           <li><b>Google</b> — hisobga kirish (autentifikatsiya).</li>
-          <li><b>Hosting</b> (server) provayderlari — ma&apos;lumotni saqlash va yetkazish.</li>
-          <li><b>Telegram</b> — agar siz uni ulasangiz (eslatmalar uchun).</li>
+          <li><b>Firebase Cloud Messaging</b> (Google) — eslatma bildirishnomalari.</li>
+          <li><b>Render</b> (server) va <b>Neon</b> (ma&apos;lumotlar bazasi) — xizmatni ishga tushirish va ma&apos;lumotni saqlash.</li>
+          <li><b>Vercel</b> — veb-saytni yetkazib berish.</li>
+          <li><b>Sentry</b> — veb-saytdagi texnik xatoliklarni aniqlash (mobil ilovada ishlatilmaydi).</li>
+          <li><b>Telegram</b> — faqat veb-saytda uni o&apos;zingiz ulasangiz (eslatmalar uchun).</li>
         </ul>
-        <p>Biz sizning shaxsiy ma&apos;lumotlaringizni <b>sotmaymiz</b>.</p>
       </Section>
 
       <Section title="4. Bolalar">
         <p>
-          Ilovadan o&apos;quvchilar foydalanishi mumkin. Agar foydalanuvchi 13 yoshdan kichik bo&apos;lsa,
-          undan ilovadan ota-ona yoki vasiy nazorati va roziligi bilan foydalanishni so&apos;raymiz.
-          Yuqoridagi 3-bo&apos;limda ko&apos;rsatilganidek, yuborilgan kontent AI modellarini yaxshilash
-          uchun ishlatilishi mumkinligini ota-onalar hisobga olishlari lozim.
+          Ilova maktab o&apos;quvchilari uchun. 13 yoshdan kichik foydalanuvchilar ilovadan ota-ona
+          yoki vasiy nazorati va roziligi bilan foydalanishlari kerak. Ota-onalar 3-bo&apos;limda
+          yozilganidek AI yordamchiga yozilgan savollar Google&apos;ga yuborilishini hisobga
+          olishlari lozim. Farzandingiz ma&apos;lumotlarini o&apos;chirish uchun 6-bo&apos;limdagi
+          yo&apos;ldan foydalaning yoki biz bilan bog&apos;laning.
         </p>
       </Section>
 
       <Section title="5. Ma'lumotni saqlash va xavfsizlik">
         <p>
-          Ma&apos;lumotlaringizni xizmatni ko&apos;rsatish uchun zarur bo&apos;lgan muddat davomida
-          saqlaymiz va uni himoya qilish uchun asosli texnik choralarni ko&apos;ramiz. Hisobingizni
-          o&apos;chirganingizda ma&apos;lumotlaringiz o&apos;chiriladi (uchinchi tomon xizmatlariga
-          allaqachon yuborilgan kontent bundan mustasno bo&apos;lishi mumkin).
+          Barcha ma&apos;lumotlar ilova va server o&apos;rtasida shifrlangan (HTTPS) holda
+          uzatiladi. Hisob va o&apos;quv ma&apos;lumotlarini hisobingiz mavjud ekan saqlaymiz.
+          Hisobingiz o&apos;chirilganda profilingiz, taraqqiyotingiz, javoblaringiz, XP va
+          shikoyatlaringiz o&apos;chiriladi. Ular server zaxira nusxalarida cheklangan muddat
+          qolib, so&apos;ng yo&apos;qoladi. AI xizmatlariga (Google, OpenAI) allaqachon yuborilgan
+          matnlar ularning o&apos;z qoidalariga ko&apos;ra saqlanadi.
         </p>
       </Section>
 
-      <Section title="6. Sizning huquqlaringiz">
+      <Section title="6. Hisobni o'chirish va sizning huquqlaringiz">
         <ul>
-          <li>Ma&apos;lumotlaringizni ko&apos;rish va tuzatish.</li>
-          <li>Hisobingizni va ma&apos;lumotlaringizni o&apos;chirish (ilova ichida yoki biz bilan bog&apos;lanib).</li>
-          <li>Bildirishnomalarni o&apos;chirish.</li>
+          <li>
+            <b>Ilova ichida:</b> Profil → Sozlamalar → <b>Akkauntni o&apos;chirish</b>. Google orqali
+            hisobingizni qayta tasdiqlaysiz va o&apos;chirishni tasdiqlaysiz.
+          </li>
+          <li>
+            <b>Veb orqali (ilovasiz):</b>{" "}
+            <a href={DELETION_URL} style={{ fontWeight: 700 }}>{DELETION_URL}</a>
+          </li>
+          <li>Ismingizni Sozlamalarda o&apos;zgartirish.</li>
+          <li>Bildirishnomalarni telefon sozlamalarida o&apos;chirish.</li>
+          <li>Ma&apos;lumotlaringiz haqida savol berish — quyidagi manzil orqali.</li>
         </ul>
       </Section>
 
       <Section title="7. O'zgarishlar">
         <p>
           Ushbu siyosatni vaqti-vaqti bilan yangilashimiz mumkin. Muhim o&apos;zgarishlar bo&apos;lsa,
-          ilova yoki ushbu sahifa orqali xabar beramiz.
+          ilova yoki ushbu sahifa orqali xabar beramiz. Sahifa tepasidagi sana oxirgi yangilanishni
+          ko&apos;rsatadi.
         </p>
       </Section>
 
